@@ -37,6 +37,7 @@ public class Menu extends javax.swing.JFrame {
         jBtnShowMotorbikes = new javax.swing.JButton();
         jBtnExit = new javax.swing.JButton();
         jBtnExitAndDeleteRegister = new javax.swing.JButton();
+        jBtnShowVehiclesByBrand = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -91,6 +92,13 @@ public class Menu extends javax.swing.JFrame {
             }
         });
 
+        jBtnShowVehiclesByBrand.setText("SHOW VEHICLES BY BRAND");
+        jBtnShowVehiclesByBrand.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnShowVehiclesByBrandActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -114,7 +122,8 @@ public class Menu extends javax.swing.JFrame {
                             .addComponent(jBtnShowVehicleByLicenseplate)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addComponent(jBtnShowCars, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jBtnDeleteVehicle, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                .addComponent(jBtnDeleteVehicle, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jBtnShowVehiclesByBrand))
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
@@ -126,7 +135,9 @@ public class Menu extends javax.swing.JFrame {
                 .addComponent(jBtnAdd)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jBtnShowVehicleByLicenseplate)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jBtnShowVehiclesByBrand)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jBtnDeleteVehicle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -192,6 +203,12 @@ public class Menu extends javax.swing.JFrame {
         
     }//GEN-LAST:event_jBtnExitAndDeleteRegisterActionPerformed
 
+    private void jBtnShowVehiclesByBrandActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnShowVehiclesByBrandActionPerformed
+        // TODO add your handling code here:
+        ShowVehiclesByBrand dialog = new ShowVehiclesByBrand(this, rootPaneCheckingEnabled, controller);
+        dialog.setVisible(true);
+    }//GEN-LAST:event_jBtnShowVehiclesByBrandActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -235,6 +252,7 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JButton jBtnShowCars;
     private javax.swing.JButton jBtnShowMotorbikes;
     private javax.swing.JButton jBtnShowVehicleByLicenseplate;
+    private javax.swing.JButton jBtnShowVehiclesByBrand;
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 }
