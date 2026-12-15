@@ -129,13 +129,11 @@ public class ShowVehiclesByBrand extends javax.swing.JDialog {
         }
         
         boolean found = false;
+        
         try {
-            if (found) {
-                JOptionPane.showMessageDialog(this, "Vehicles not found.");
-                return;
-            } else {
+            List<Vehicle> vehicles = controller.findByBrand(jTxtBrand.getText().trim());
+            if (!vehicles.isEmpty()) {
                 found = true;
-                List<Vehicle> vehicles = controller.findByBrand(jTxtBrand.getText().trim());
                 list.removeAll();
                 for (Vehicle vehicle : vehicles) {
                 list.add("------------------------------------");
@@ -144,11 +142,13 @@ public class ShowVehiclesByBrand extends javax.swing.JDialog {
                 list.add("Licenseplate: "+vehicle.getLicenseplate());
                 list.add("Type: "+vehicle.getType());
                 list.add(vehicle.toStringExtra());
-                list.add("------------------------------------");
-                
-                }                
+                list.add("------------------------------------");              
+                }      
+            } else {
+                JOptionPane.showMessageDialog(this, "Vehicles not found.");
+                return;
             }
-
+                
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
